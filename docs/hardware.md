@@ -5,11 +5,11 @@
 | Make and model | HP Laptop 14-cf0xxx |
 | CPU | Intel Core i5-8250U (4 cores / 8 threads, 1.6 GHz base) |
 | RAM | 8 GB |
-| Storage | [Size and type] |
+| Storage | 1 TB HDD |
 | Network | [Wired / Wi-Fi] |
 | Firmware | UEFI, Secure Boot on |
-| Host OS | Ubuntu Server 26.04.1 (replacing Windows 11 Home; install in progress) |
-| Virtualization | [Hypervisor, if any] |
+| Host OS | Ubuntu Server 26.04.1 (replacing Windows 11 Home) |
+| Virtualization | none yet |
 
 ## What runs on it
 
