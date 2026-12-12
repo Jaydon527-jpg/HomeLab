@@ -36,7 +36,7 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 
 | # | Project | What it shows | Status |
 | --- | --- | --- | --- |
-| 01 | [Project name](projects/01-project-name/) | [Skills] | [Planned / In progress / Done] |
+| 01 | [Ubuntu Server install](projects/01-ubuntu-server-install/) | Verifying downloads (SHA256, digital signatures), PowerShell, bootable USB | In progress |
 
 ## Skills demonstrated
 
