@@ -1,0 +1,40 @@
+# Secrets and local settings
+.env
+*.env
+secrets/
+*secret*
+*password*
+*.key
+*.pem
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+*.kdbx
+
+# VPN and remote access configs (often hold keys)
+*.ovpn
+wg*.conf
+
+# Virtual machine disks and backups (large files)
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.qcow2
+*.iso
+*.ova
+*.bak
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Operating system clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor folders
+.vscode/
+.idea/

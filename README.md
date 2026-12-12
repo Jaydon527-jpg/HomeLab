@@ -1,2 +1,73 @@
 # HomeLab
-Documenting my IT Journey Through homelabbing 
+
+Documenting my IT journey through homelabbing.
+
+[One or two sentences about you: your background today, and the IT role you're working toward.]
+
+## Goals
+
+- [Goal 1, e.g. run and manage a Linux server from the command line]
+- [Goal 2, e.g. set up and troubleshoot a small Windows domain]
+- [Goal 3, e.g. prepare for CompTIA A+ / Network+]
+
+## Lab at a glance
+
+| Item | Details |
+| --- | --- |
+| Hardware | [Laptop make and model] |
+| CPU | [CPU model] |
+| RAM | [Amount] GB |
+| Storage | [Size and type, e.g. 256 GB SSD] |
+| Host OS | [e.g. Ubuntu Server 24.04 LTS] |
+| Virtualization | [e.g. VirtualBox, Proxmox, or none yet] |
+
+Full details: [docs/hardware.md](docs/hardware.md)
+
+## Network diagram
+
+<!-- Add your diagram at docs/images/network-diagram.png, then remove this comment. -->
+![Network diagram](docs/images/network-diagram.png)
+
+[One or two sentences on how the lab connects to your home network. Use placeholder addresses like 192.168.X.X, never your real ones.] More in [docs/network.md](docs/network.md).
+
+## Projects
+
+Each project has its own folder in [projects/](projects/). New projects start from the [project template](projects/_template/README.md).
+
+| # | Project | What it shows | Status |
+| --- | --- | --- | --- |
+| 01 | [Project name](projects/01-project-name/) | [Skills] | [Planned / In progress / Done] |
+
+## Skills demonstrated
+
+- **Operating systems:** [e.g. Linux (Ubuntu), Windows Server]
+- **Networking:** [e.g. IP addressing, DNS, DHCP, firewall rules]
+- **Tools:** [e.g. Git, SSH, VirtualBox]
+- **Scripting:** [e.g. Bash, PowerShell]
+- **Troubleshooting:** [e.g. reading logs, fixing broken services]
+
+## What I'm learning next
+
+- [Next project or topic]
+- [Certification you're working toward]
+
+## Repo layout
+
+```text
+HomeLab/
+├── README.md            # This page
+├── .gitignore           # Keeps secrets and junk files out of GitHub
+├── docs/
+│   ├── hardware.md      # Laptop specs, OS, storage
+│   ├── network.md       # Network overview (placeholder IPs only)
+│   ├── learning-log.md  # Dated notes on what I learned
+│   └── images/          # Diagrams and pictures
+├── projects/
+│   ├── _template/       # Copy this folder to start a new project
+│   └── 01-project-name/
+└── scripts/             # Scripts reused across projects
+```
+
+## Contact
+
+[LinkedIn link] · [Another way to reach you]
