@@ -17,10 +17,10 @@ I'm a finance coordinator with an accounting diploma, working day to day in Quic
 | Hardware | HP Laptop 14-cf0xxx |
 | CPU | Intel Core i5-8250U (4 cores / 8 threads, 1.6 GHz base) |
 | RAM | 8 GB |
-| Storage | [Size and type, e.g. 256 GB SSD] |
+| Storage | 1 TB HDD |
 | Firmware | UEFI, Secure Boot on |
-| Host OS | Ubuntu Server 26.04.1 (replacing Windows 11 Home; install in progress) |
-| Virtualization | [e.g. VirtualBox, Proxmox, or none yet] |
+| Host OS | Ubuntu Server 26.04.1 (replacing Windows 11 Home) |
+| Virtualization | none yet |
 
 Full details: [docs/hardware.md](docs/hardware.md)
 
