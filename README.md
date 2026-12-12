@@ -6,9 +6,9 @@ I'm a finance coordinator with an accounting diploma, working day to day in Quic
 
 ## Goals
 
-- [Goal 1, e.g. run and manage a Linux server from the command line]
-- [Goal 2, e.g. set up and troubleshoot a small Windows domain]
-- [Goal 3, e.g. prepare for CompTIA A+ / Network+]
+- Run and manage an Ubuntu server from the command line over SSH
+- Understand IP addresses, DHCP and subnets on my home network
+- Verify downloads, keep the server updated and back it up
 
 ## Lab at a glance
 
