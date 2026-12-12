@@ -14,11 +14,12 @@ I'm a finance coordinator with an accounting diploma, working day to day in Quic
 
 | Item | Details |
 | --- | --- |
-| Hardware | [Laptop make and model] |
-| CPU | [CPU model] |
-| RAM | [Amount] GB |
+| Hardware | HP Laptop 14-cf0xxx |
+| CPU | Intel Core i5-8250U (4 cores / 8 threads, 1.6 GHz base) |
+| RAM | 8 GB |
 | Storage | [Size and type, e.g. 256 GB SSD] |
-| Host OS | [e.g. Ubuntu Server 24.04 LTS] |
+| Firmware | UEFI, Secure Boot on |
+| Host OS | Ubuntu Server 26.04.1 (replacing Windows 11 Home; install in progress) |
 | Virtualization | [e.g. VirtualBox, Proxmox, or none yet] |
 
 Full details: [docs/hardware.md](docs/hardware.md)
