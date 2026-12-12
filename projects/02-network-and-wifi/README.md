@@ -1,6 +1,6 @@
 # 02 – Network and Wi-Fi setup
 
-**Status:** Done (server is online over Wi-Fi; DHCP reservation and SSH still to come)  
+**Status:** Done (server is online over Wi-Fi)  
 **Date:** December 2026
 
 ## Goal
@@ -135,8 +135,8 @@ I unplugged the Ethernet cable, and `ping` still works over Wi-Fi. The server is
 
 ## Next steps (not done yet)
 
-- [ ] Set a DHCP reservation on the router so the server keeps the same address
-- [ ] Connect over SSH from my main laptop
+- [x] Give the server an address that doesn't change: the router couldn't reserve one for a guest device, so I set a static IP on the server instead ([project 03](../03-ssh-and-static-ip/))
+- [x] Connect over SSH from my main laptop ([project 03](../03-ssh-and-static-ip/))
 - [ ] Set up SSH keys
 - [ ] Change the guest Wi-Fi password
 - [ ] Swap to my new router and document what breaks (planned on purpose as a learning exercise)
