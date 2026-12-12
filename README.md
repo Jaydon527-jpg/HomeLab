@@ -2,7 +2,7 @@
 
 Documenting my IT journey through homelabbing.
 
-[One or two sentences about you: your background today, and the IT role you're working toward.]
+I'm a finance coordinator with an accounting diploma, working day to day in QuickBooks and payment systems. I'm working toward a finance systems or ERP analyst role, and this lab is where I'm building the technical side: Linux, networking and security basics.
 
 ## Goals
 
