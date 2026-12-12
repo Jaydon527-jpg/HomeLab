@@ -49,9 +49,9 @@ The status came back `Valid`.
 
 ### 3. Flash the bootable USB with Etcher
 
-I used Etcher to write the Ubuntu ISO to the USB drive. Before pressing Flash, I manually checked which drive Etcher was targeting, because Etcher wipes the drive it writes to. The flash completed.
+I used Etcher to write the Ubuntu ISO to the USB drive. Before pressing Flash, I manually checked which drive Etcher was targeting, because Etcher wipes the drive it writes to. The flash completed, and Etcher's validation check afterwards passed.
 
-**Why this matters:** Copying and pasting the ISO onto a USB drive doesn't work. Etcher writes the image in a way a computer can read and start from. Checking the target drive first protects against wiping the wrong disk, which is one of the easiest mistakes to make with this kind of tool.
+**Why this matters:** Copying and pasting the ISO onto a USB drive doesn't work. Etcher writes the image in a way a computer can read and start from. Checking the target drive first protects against wiping the wrong disk, which is one of the easiest mistakes to make with this kind of tool. Etcher's validation reads the drive back after writing to confirm it matches the image, so a pass means the USB isn't corrupted.
 
 ## What broke and how I fixed it
 
@@ -66,7 +66,7 @@ I'm new to shell commands, so my errors were mostly formatting and syntax.
 
 ## Result
 
-The Ubuntu ISO is verified, the Etcher installer is verified, and I have a bootable Ubuntu Server USB drive ready for the install.
+The Ubuntu ISO is verified, the Etcher installer is verified, and I have a bootable Ubuntu Server USB drive, validated by Etcher, ready for the install.
 
 ## Skills used
 
