@@ -38,6 +38,7 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 | # | Project | What it shows | Status |
 | --- | --- | --- | --- |
 | 01 | [Ubuntu Server install](projects/01-ubuntu-server-install/) | Verifying downloads, bootable USB, Linux install, disk troubleshooting | Installed |
+| 02 | [Network and Wi-Fi setup](projects/02-network-and-wifi/) | Linux networking, netplan, YAML troubleshooting, network separation | Done |
 
 ## Skills demonstrated
 
