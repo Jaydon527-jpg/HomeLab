@@ -161,7 +161,7 @@ Ubuntu Server 26.04.1 is now installed on the laptop, with OpenSSH server includ
 - [ ] Set up Wi-Fi with netplan (see the [network page](../../docs/network.md))
 - [ ] Set a DHCP reservation in my router so the server keeps the same address
 - [ ] Connect to the server over SSH from my main laptop
-- [ ] Set up SSH keys instead of relying on password login
+- [x] Set up SSH keys instead of relying on password login ([project 04](../04-ssh-keys/))
 - [ ] Install Plex
 - [ ] Turn on Ubuntu Pro later
 - [ ] Install PowerShell 7 on my main laptop and turn on predictive suggestions to help with formatting:

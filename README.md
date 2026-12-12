@@ -40,6 +40,7 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 | 01 | [Ubuntu Server install](projects/01-ubuntu-server-install/) | Verifying downloads, bootable USB, Linux install, disk troubleshooting | Installed |
 | 02 | [Network and Wi-Fi setup](projects/02-network-and-wifi/) | Linux networking, netplan, YAML troubleshooting, network separation | Done |
 | 03 | [SSH and a static IP](projects/03-ssh-and-static-ip/) | SSH, DHCP, static IP with netplan, connection troubleshooting | Done |
+| 04 | [SSH keys](projects/04-ssh-keys/) | SSH key pairs, Linux file permissions, troubleshooting key login | Done |
 
 ## Skills demonstrated
 

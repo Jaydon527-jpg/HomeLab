@@ -11,7 +11,7 @@ The lab server connects to my router's guest Wi-Fi, which keeps it on a separate
 | Device or VM | IP (placeholder) | Role |
 | --- | --- | --- |
 | Router | 192.168.X.1 | Gateway |
-| Lab server | 192.168.X.50 (static) | Ubuntu Server, SSH |
+| Lab server | 192.168.X.50 (static, on the guest network) | Ubuntu Server, SSH |
 
 ## Diagram
 
@@ -27,13 +27,13 @@ Passwords, Wi-Fi names and real IP addresses are left out on purpose. This repo 
 | --- | --- |
 | Connection type | Wi-Fi (router's guest network) |
 | How it gets its address | Static IP set on the server in netplan (the router doesn't allow reservations for guest devices) |
-| Server address | 192.168.X.50/24 (placeholder) |
-| Gateway | 192.168.X.1 (placeholder) |
+| Server address | 192.168.X.50/24 (placeholder): in the guest network's range, with a high last number outside the addresses the router hands out |
+| Gateway | 192.168.X.1 (placeholder): the guest network's gateway, from `ip route` |
 | DNS servers | 1.1.1.1 and 8.8.8.8 |
 | Network config file | `/etc/netplan/60-wifi.yaml` |
 
 - **Connection type:** ethernet is faster and more stable for a server; Wi-Fi works but drops more often.
-- **Static IP:** the server always uses the same address, so SSH and Plex can always find it. The router doesn't know the address is taken, so in rare cases it could give it to another guest device. A reservation on a router that allows it would avoid this.
+- **Static IP:** the server always uses the same address, so SSH and Plex can always find it. The guest Wi-Fi uses a different address range from my main network, so the static IP must use the guest network's numbers. I read them on the server with `ip -br a` (address and `/24`) and `ip route` (gateway). My first try used the main network's numbers and the server lost its connection ([the fix is in project 03](../projects/03-ssh-and-static-ip/#mistake-i-found-later-the-wrong-network)). The router doesn't know the address is taken, so in rare cases it could give it to another guest device. A reservation on a router that allows it would avoid this.
 - **Netplan:** Ubuntu Server reads its network settings from `/etc/netplan/`, so this is where Wi-Fi details live.
 
 The netplan file looks like this (placeholders only):

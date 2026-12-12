@@ -81,7 +81,7 @@ network:
 ```
 
 - `dhcp4: false` stops the server asking the router for an address.
-- `addresses` is the fixed address. I used the address it already had. `/24` is the subnet mask written short (255.255.255.0).
+- `addresses` is the fixed address. It has to be on the same network as the Wi-Fi the server joins (my first try wasn't; see the fix below). `/24` is the subnet mask written short (255.255.255.0).
 - `routes` with `to: default` sends all internet traffic through the gateway.
 - `nameservers` are public DNS servers (Cloudflare's and Google's) that turn names like ubuntu.com into addresses.
 - I wrote the nameservers as a dash list because I couldn't type square brackets on the server. The keyboard layout is probably set wrong, which is on my to-do list.
@@ -97,6 +97,25 @@ Then I checked it with `ip -br a` (the fixed address shows), `ping` (internet st
 **Why this matters:** Now SSH, and Plex later, can always find the server at the same address.
 
 **Trade-off:** the router doesn't know this address is taken, so in rare cases it could hand the same address to another guest device. Reserving the address on my own router later would avoid that.
+
+## Mistake I found later: the wrong network
+
+The static IP worked at first, then SSH started timing out. In my words: "I think the main issue was I was using my main Wi-Fi IP in my server. I swapped it and then after going through the steps again from the beginning it worked."
+
+How I tracked it down:
+
+1. **SSH timed out, but SSH was running.** `ss -tln | grep :22` showed the server listening on port 22, and `sudo ufw status` showed the firewall was inactive, so neither was blocking me.
+2. **Ping still answered with the server turned off.** That meant another device had the same address: an IP conflict.
+3. **The server couldn't reach its gateway.** My static address used the main network's numbers, but the server is on the guest Wi-Fi, which uses a different range. A device can only talk directly to addresses on its own network, so it had no way out.
+
+How I fixed it:
+
+1. Switched netplan back to `dhcp4: true` and put `#` in front of the static lines, so they were kept but ignored. SSH worked again.
+2. Read the guest network's real numbers from the server itself: `ip -br a` for its address and `/24`, and `ip route` for the gateway (the `default via` line).
+3. Set the static IP again on the guest network, with a high last number. I pinged it first to check nothing else answered there.
+4. Shrank the DHCP range on my main network so the router stops handing out the top addresses.
+
+**Lesson:** a static IP has to be on the same network as the Wi-Fi it joins, and outside the addresses the router hands out. Check the numbers with `ip -br a` and `ip route` on the server instead of copying them from another device.
 
 ## What broke and how I fixed it
 
@@ -126,10 +145,12 @@ I can SSH into the server from my main laptop, and the server keeps the same add
 - Reading routes with `ip route` and finding the gateway
 - Static IP configuration with netplan, including CIDR notation (`/24`) and DNS servers
 - Safe network changes with `netplan try`
+- Finding an IP conflict and a wrong-subnet address
 
 ## Next steps (not done yet)
 
-- [ ] Set up SSH keys instead of password login
+- [x] Set up SSH keys instead of password login ([project 04](../04-ssh-keys/))
+- [ ] Turn off password logins
 - [ ] Fix the server's keyboard layout
 - [ ] Change the guest Wi-Fi password
 - [ ] Swap to my new router and document what breaks (planned on purpose as a learning exercise)

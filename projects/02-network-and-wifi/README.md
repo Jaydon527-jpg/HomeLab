@@ -137,6 +137,6 @@ I unplugged the Ethernet cable, and `ping` still works over Wi-Fi. The server is
 
 - [x] Give the server an address that doesn't change: the router couldn't reserve one for a guest device, so I set a static IP on the server instead ([project 03](../03-ssh-and-static-ip/))
 - [x] Connect over SSH from my main laptop ([project 03](../03-ssh-and-static-ip/))
-- [ ] Set up SSH keys
+- [x] Set up SSH keys ([project 04](../04-ssh-keys/))
 - [ ] Change the guest Wi-Fi password
 - [ ] Swap to my new router and document what breaks (planned on purpose as a learning exercise)
