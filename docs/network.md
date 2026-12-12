@@ -4,14 +4,14 @@ Use placeholder addresses (192.168.X.X) and names here. Never put your real publ
 
 ## Overview
 
-[How the lab connects to your home network: router, switch, Wi-Fi or cable.]
+The lab server connects to my router's guest Wi-Fi, which keeps it on a separate network from my family's devices. My router can't do VLANs, so the guest network is how I keep the lab separate. My main laptop joins the guest Wi-Fi to reach the server over SSH. Details are in [project 02](../projects/02-network-and-wifi/) and [project 03](../projects/03-ssh-and-static-ip/).
 
 ## Address plan
 
 | Device or VM | IP (placeholder) | Role |
 | --- | --- | --- |
 | Router | 192.168.X.1 | Gateway |
-| [Lab laptop] | 192.168.X.X | [Host] |
+| Lab server | 192.168.X.50 (static) | Ubuntu Server, SSH |
 
 ## Diagram
 
@@ -25,41 +25,53 @@ Passwords, Wi-Fi names and real IP addresses are left out on purpose. This repo 
 
 | Setting | Value |
 | --- | --- |
-| Connection type | [Wi-Fi or ethernet] |
-| How it gets its address | DHCP reservation on the router |
-| Reserved address | 192.168.X.X (placeholder) |
-| Network config file | `/etc/netplan/[file-name].yaml` |
-| Router make and model | [Router make and model] |
+| Connection type | Wi-Fi (router's guest network) |
+| How it gets its address | Static IP set on the server in netplan (the router doesn't allow reservations for guest devices) |
+| Server address | 192.168.X.50/24 (placeholder) |
+| Gateway | 192.168.X.1 (placeholder) |
+| DNS servers | 1.1.1.1 and 8.8.8.8 |
+| Network config file | `/etc/netplan/60-wifi.yaml` |
 
 - **Connection type:** ethernet is faster and more stable for a server; Wi-Fi works but drops more often.
-- **DHCP reservation:** the router always hands the server the same address, so SSH and Plex can always find it.
+- **Static IP:** the server always uses the same address, so SSH and Plex can always find it. The router doesn't know the address is taken, so in rare cases it could give it to another guest device. A reservation on a router that allows it would avoid this.
 - **Netplan:** Ubuntu Server reads its network settings from `/etc/netplan/`, so this is where Wi-Fi details live.
 
-For Wi-Fi, the netplan file looks like this (placeholders only):
+The netplan file looks like this (placeholders only):
 
 ```yaml
 network:
   version: 2
   wifis:
-    wlan0:                     # your Wi-Fi adapter name, from: ip link
-      dhcp4: true
+    wlp2s0:                    # Wi-Fi card name, from: ip -br a
+      dhcp4: false
+      addresses:
+        - 192.168.X.50/24
+      routes:
+        - to: default
+          via: 192.168.X.1
+      nameservers:
+        addresses:
+          - 1.1.1.1
+          - 8.8.8.8
       access-points:
         "<WIFI_NAME>":
           password: "<WIFI_PASSWORD>"
 ```
 
-After editing it, apply the change with:
+After editing it, apply the change at the server's own keyboard (so a mistake can't lock me out of SSH):
 
 ```bash
-sudo netplan apply
+sudo netplan try
 ```
+
+`netplan try` rolls the change back after 120 seconds unless I confirm it.
 
 ### If I replace or reset the router
 
-- [ ] **Update the Wi-Fi name and password in netplan, then run `sudo netplan apply`.** The server can't join a network it doesn't know. Skip this if it's on ethernet.
-- [ ] **Redo the DHCP reservation on the new router.** Reservations don't carry over, so without this the server's address can change.
+- [ ] **Update the Wi-Fi name and password in netplan, then run `sudo netplan try`.** The server can't join a network it doesn't know.
+- [ ] **Check the static IP still fits the new router's network.** If the new router uses a different address range or gateway, update `addresses` and `via` in netplan, or the server won't be able to reach anything.
 - [ ] **Check the server's address with `ip a`.** Confirms it's on the network and has the address I expect.
 - [ ] **Connect over SSH from my main laptop.** Proves I can still manage the server remotely.
 - [ ] **Open Plex and play something.** Confirms the main service works for the devices that use it.
 
-A software update on the same router usually needs none of this: the server reconnects by itself after the restart, and the reservation stays.
+A software update on the same router usually needs none of this: the server reconnects by itself after the restart and keeps its static address.
