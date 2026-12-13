@@ -43,6 +43,7 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 | 04 | [SSH keys](projects/04-ssh-keys/) | SSH key pairs, Linux file permissions, troubleshooting key login | Done |
 | 05 | [Turning off SSH password logins](projects/05-turn-off-password-logins/) | Server hardening, SSH config, restarting services, security testing | Done |
 | 06 | [Keeping the server running with the lid closed](projects/06-keep-running-with-lid-closed/) | systemd-logind, drop-in config files, remote reboot | Done |
+| 07 | [Docker and a Jellyfin media stack](projects/07-docker-and-jellyfin-media-stack/) | Docker, Docker Compose, container networking, connecting multi-app services | Done |
 
 ## Skills demonstrated
 
@@ -55,7 +56,8 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 ## What I'm learning next
 
 - Swapping to my new router and documenting what breaks and how I fix it
-- Installing Plex as the first service on the server
+- Setting up Tailscale for safe remote access to my media server
+- Locking down the server with a firewall and app logins
 - [Certification you're working toward]
 
 ## Repo layout

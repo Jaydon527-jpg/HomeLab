@@ -90,4 +90,4 @@ The server is set to keep running with the lid closed, so it can sit closed like
 ## What I'd do differently or next
 
 - [ ] Swap to my new router and document what breaks (planned on purpose as a learning exercise)
-- [ ] Install Plex
+- [x] Set up a media server (Jellyfin instead of Plex, [project 07](../07-docker-and-jellyfin-media-stack/))

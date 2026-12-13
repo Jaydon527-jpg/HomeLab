@@ -96,5 +96,5 @@ I log in to the server with my SSH key and its passphrase. The private key stays
 
 - [x] Turn off password logins on the server ([project 05](../05-turn-off-password-logins/))
 - [ ] Swap to my new router and document what breaks
-- [ ] Install Plex
+- [x] Set up a media server (Jellyfin instead of Plex, [project 07](../07-docker-and-jellyfin-media-stack/))
 - [ ] Fix the server's keyboard layout

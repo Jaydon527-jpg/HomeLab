@@ -154,5 +154,5 @@ I can SSH into the server from my main laptop, and the server keeps the same add
 - [ ] Fix the server's keyboard layout
 - [ ] Change the guest Wi-Fi password
 - [ ] Swap to my new router and document what breaks (planned on purpose as a learning exercise)
-- [ ] Install Plex
+- [x] Set up a media server (Jellyfin instead of Plex, [project 07](../07-docker-and-jellyfin-media-stack/))
 - [ ] Maybe set up Tailscale for access away from home
