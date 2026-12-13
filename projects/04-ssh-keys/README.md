@@ -94,5 +94,7 @@ I log in to the server with my SSH key and its passphrase. The private key stays
 
 ## What I'd do differently or next
 
-- [ ] Turn off password logins on the server (`PasswordAuthentication no`), testing from a second window first so I can't lock myself out
+- [x] Turn off password logins on the server ([project 05](../05-turn-off-password-logins/))
+- [ ] Swap to my new router and document what breaks
+- [ ] Install Plex
 - [ ] Fix the server's keyboard layout

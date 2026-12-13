@@ -150,7 +150,7 @@ I can SSH into the server from my main laptop, and the server keeps the same add
 ## Next steps (not done yet)
 
 - [x] Set up SSH keys instead of password login ([project 04](../04-ssh-keys/))
-- [ ] Turn off password logins
+- [x] Turn off password logins ([project 05](../05-turn-off-password-logins/))
 - [ ] Fix the server's keyboard layout
 - [ ] Change the guest Wi-Fi password
 - [ ] Swap to my new router and document what breaks (planned on purpose as a learning exercise)

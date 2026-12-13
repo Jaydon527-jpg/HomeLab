@@ -41,6 +41,7 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 | 02 | [Network and Wi-Fi setup](projects/02-network-and-wifi/) | Linux networking, netplan, YAML troubleshooting, network separation | Done |
 | 03 | [SSH and a static IP](projects/03-ssh-and-static-ip/) | SSH, DHCP, static IP with netplan, connection troubleshooting | Done |
 | 04 | [SSH keys](projects/04-ssh-keys/) | SSH key pairs, Linux file permissions, troubleshooting key login | Done |
+| 05 | [Turning off SSH password logins](projects/05-turn-off-password-logins/) | Server hardening, SSH config, restarting services, security testing | Done |
 
 ## Skills demonstrated
 
@@ -52,7 +53,8 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 
 ## What I'm learning next
 
-- [Next project or topic]
+- Swapping to my new router and documenting what breaks and how I fix it
+- Installing Plex as the first service on the server
 - [Certification you're working toward]
 
 ## Repo layout
