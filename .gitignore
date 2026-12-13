@@ -4,6 +4,8 @@
 secrets/
 *secret*
 *password*
+# Allow the project 05 folder (its name has "password" in it); files inside named *password* stay ignored
+!projects/05-turn-off-password-logins/
 *.key
 *.pem
 *.pfx
