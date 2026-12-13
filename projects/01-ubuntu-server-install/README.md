@@ -1,6 +1,6 @@
 # 01 – Ubuntu Server install
 
-**Status:** Install done (Wi-Fi, SSH from my main laptop and Plex still to come)  
+**Status:** Done  
 **Date:** December 2026
 
 ## Goal
@@ -157,12 +157,12 @@ Ubuntu Server 26.04.1 is now installed on the laptop, with OpenSSH server includ
 
 ## Next steps (not done yet)
 
-- [ ] Connect once by ethernet cable or USB tethering to install the Wi-Fi package and updates
-- [ ] Set up Wi-Fi with netplan (see the [network page](../../docs/network.md))
-- [ ] Set a DHCP reservation in my router so the server keeps the same address
-- [ ] Connect to the server over SSH from my main laptop
+- [x] Connect once by ethernet cable to install the Wi-Fi package and updates ([project 02](../02-network-and-wifi/))
+- [x] Set up Wi-Fi with netplan ([project 02](../02-network-and-wifi/))
+- [x] Give the server an address that doesn't change: the router couldn't reserve one for a guest device, so I set a static IP instead ([project 03](../03-ssh-and-static-ip/))
+- [x] Connect to the server over SSH from my main laptop ([project 03](../03-ssh-and-static-ip/))
 - [x] Set up SSH keys instead of relying on password login ([project 04](../04-ssh-keys/))
-- [ ] Install Plex
+- [x] Set up a media server (Jellyfin instead of Plex, [project 07](../07-docker-and-jellyfin-media-stack/))
 - [ ] Turn on Ubuntu Pro later
 - [ ] Install PowerShell 7 on my main laptop and turn on predictive suggestions to help with formatting:
 

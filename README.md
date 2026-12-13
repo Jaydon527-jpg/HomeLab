@@ -20,16 +20,23 @@ I'm a finance coordinator with an accounting diploma, working day to day in Quic
 | Storage | 1 TB HDD |
 | Firmware | UEFI, Secure Boot on |
 | Host OS | Ubuntu Server 26.04.1 (replacing Windows 11 Home) |
-| Virtualization | none yet |
+| Containers | Docker, running the media stack ([project 07](projects/07-docker-and-jellyfin-media-stack/)) |
+| Virtual machines | none yet |
 
 Full details: [docs/hardware.md](docs/hardware.md)
 
 ## Network diagram
 
-<!-- Add your diagram at docs/images/network-diagram.png, then remove this comment. -->
-![Network diagram](docs/images/network-diagram.png)
+```text
+Internet
+   │
+Home router
+   ├── Main Wi-Fi ──── family devices
+   └── Guest Wi-Fi ─── lab server (static IP 192.168.X.50)
+                   └── my main laptop (SSH, web pages of the apps)
+```
 
-[One or two sentences on how the lab connects to your home network. Use placeholder addresses like 192.168.X.X, never your real ones.] More in [docs/network.md](docs/network.md).
+The lab server sits on my router's guest Wi-Fi, so it's kept apart from my family's devices. It has a static IP on the guest network, I manage it over SSH with a key from my main laptop, and nothing is opened to the internet. More in [docs/network.md](docs/network.md).
 
 ## Projects
 
@@ -37,7 +44,7 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 
 | # | Project | What it shows | Status |
 | --- | --- | --- | --- |
-| 01 | [Ubuntu Server install](projects/01-ubuntu-server-install/) | Verifying downloads, bootable USB, Linux install, disk troubleshooting | Installed |
+| 01 | [Ubuntu Server install](projects/01-ubuntu-server-install/) | Verifying downloads, bootable USB, Linux install, disk troubleshooting | Done |
 | 02 | [Network and Wi-Fi setup](projects/02-network-and-wifi/) | Linux networking, netplan, YAML troubleshooting, network separation | Done |
 | 03 | [SSH and a static IP](projects/03-ssh-and-static-ip/) | SSH, DHCP, static IP with netplan, connection troubleshooting | Done |
 | 04 | [SSH keys](projects/04-ssh-keys/) | SSH key pairs, Linux file permissions, troubleshooting key login | Done |
@@ -47,18 +54,19 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 
 ## Skills demonstrated
 
-- **Operating systems:** [e.g. Linux (Ubuntu), Windows Server]
-- **Networking:** [e.g. IP addressing, DNS, DHCP, firewall rules]
-- **Tools:** [e.g. Git, SSH, VirtualBox]
-- **Scripting:** [e.g. Bash, PowerShell]
-- **Troubleshooting:** [e.g. reading logs, fixing broken services]
+- **Operating systems:** Linux (Ubuntu Server, command line only), Windows (PowerShell)
+- **Networking:** IP addressing and subnets (`/24`), DHCP, static IPs, gateways, DNS, Wi-Fi with netplan, network separation with a guest network, finding an IP conflict
+- **Security:** checking file hashes and signatures, SSH keys, turning off password logins, read-only mounts, running apps as a normal user instead of root
+- **Tools:** Git and GitHub, SSH, Docker and Docker Compose, netplan, systemd, balenaEtcher
+- **Command line:** Bash and PowerShell commands, piping between commands, editing config files with nano, file permissions with `chmod`
+- **Troubleshooting:** reading error messages, checking a service's real settings, testing a connection step by step (address, `ping`, port, login), following a request through connected apps
 
 ## What I'm learning next
 
 - Swapping to my new router and documenting what breaks and how I fix it
 - Setting up Tailscale for safe remote access to my media server
 - Locking down the server with a firewall and app logins
-- [Certification you're working toward]
+- Adding a dashboard page that links to all my apps
 
 ## Repo layout
 
@@ -73,10 +81,8 @@ HomeLab/
 │   └── images/          # Diagrams and pictures
 ├── projects/
 │   ├── _template/       # Copy this folder to start a new project
-│   └── 01-project-name/
+│   ├── 01-ubuntu-server-install/
+│   ├── ...
+│   └── 07-docker-and-jellyfin-media-stack/
 └── scripts/             # Scripts reused across projects
 ```
-
-## Contact
-
-[LinkedIn link] · [Another way to reach you]

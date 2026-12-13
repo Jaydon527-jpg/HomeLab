@@ -4,18 +4,45 @@ Use placeholder addresses (192.168.X.X) and names here. Never put your real publ
 
 ## Overview
 
-The lab server connects to my router's guest Wi-Fi, which keeps it on a separate network from my family's devices. My router can't do VLANs, so the guest network is how I keep the lab separate. My main laptop joins the guest Wi-Fi to reach the server over SSH. Details are in [project 02](../projects/02-network-and-wifi/) and [project 03](../projects/03-ssh-and-static-ip/).
+The lab server connects to my router's guest Wi-Fi, which keeps it on a separate network from my family's devices. My router can't do VLANs, so the guest network is how I keep the lab separate. My main laptop joins the guest Wi-Fi to reach the server over SSH (key login only) and to open the apps' web pages. No ports are opened on the router, so nothing on the server is reachable from the internet. Details are in [project 02](../projects/02-network-and-wifi/), [project 03](../projects/03-ssh-and-static-ip/) and [project 07](../projects/07-docker-and-jellyfin-media-stack/).
 
 ## Address plan
 
 | Device or VM | IP (placeholder) | Role |
 | --- | --- | --- |
 | Router | 192.168.X.1 | Gateway |
-| Lab server | 192.168.X.50 (static, on the guest network) | Ubuntu Server, SSH |
+| Lab server | 192.168.X.50 (static, on the guest network) | Ubuntu Server, SSH, Docker |
+
+## Services and ports
+
+All reachable only from the guest Wi-Fi, at `http://192.168.X.50:<port>` (placeholder address).
+
+| Service | Port |
+| --- | --- |
+| SSH | 22 |
+| Jellyfin | 8096 |
+| Seerr | 5055 |
+| Radarr | 7878 |
+| Sonarr | 8989 |
+| Prowlarr | 9696 |
+| qBittorrent | 8080 |
+
+Inside Docker the apps reach each other by container name (for example `radarr:7878`), not by address.
+
+Not set up yet: Tailscale for remote access, a firewall (ufw), and checking every app has a login.
 
 ## Diagram
 
-![Network diagram](images/network-diagram.png)
+```text
+Internet
+   │
+Home router (no ports opened)
+   ├── Main Wi-Fi ──── family devices
+   └── Guest Wi-Fi
+         ├── lab server, static IP 192.168.X.50
+         │     └── Docker: Jellyfin, Seerr, Radarr, Sonarr, Prowlarr, qBittorrent
+         └── my main laptop (SSH with a key, apps' web pages)
+```
 
 ## Network setup and router change checklist
 
@@ -72,6 +99,6 @@ sudo netplan try
 - [ ] **Check the static IP still fits the new router's network.** If the new router uses a different address range or gateway, update `addresses` and `via` in netplan, or the server won't be able to reach anything.
 - [ ] **Check the server's address with `ip a`.** Confirms it's on the network and has the address I expect.
 - [ ] **Connect over SSH from my main laptop.** Proves I can still manage the server remotely.
-- [ ] **Open Plex and play something.** Confirms the main service works for the devices that use it.
+- [ ] **Open Jellyfin and play something.** Confirms the main service works for the devices that use it.
 
 A software update on the same router usually needs none of this: the server reconnects by itself after the restart and keeps its static address.
