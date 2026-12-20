@@ -17,7 +17,7 @@ I'm a finance coordinator with an accounting diploma, working day to day in Quic
 | Hardware | HP Laptop 14-cf0xxx |
 | CPU | Intel Core i5-8250U (4 cores / 8 threads, 1.6 GHz base) |
 | RAM | 8 GB |
-| Storage | 1 TB HDD |
+| Storage | 1 TB HDD, plus a 501 GB USB drive for media |
 | Firmware | UEFI, Secure Boot on |
 | Host OS | Ubuntu Server 26.04.1 (replacing Windows 11 Home) |
 | Containers | Docker, running the media stack ([project 07](projects/07-docker-and-jellyfin-media-stack/)) |
@@ -51,6 +51,7 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 | 05 | [Turning off SSH password logins](projects/05-turn-off-password-logins/) | Server hardening, SSH config, restarting services, security testing | Done |
 | 06 | [Keeping the server running with the lid closed](projects/06-keep-running-with-lid-closed/) | systemd-logind, drop-in config files, remote reboot | Done |
 | 07 | [Docker and a Jellyfin media stack](projects/07-docker-and-jellyfin-media-stack/) | Docker, Docker Compose, container networking, connecting multi-app services | Done |
+| 08 | [Adding an external drive for media](projects/08-external-media-drive/) | Disks and partitions, formatting, rsync, mounting at boot with fstab | Done |
 
 ## Skills demonstrated
 
@@ -83,6 +84,6 @@ HomeLab/
 │   ├── _template/       # Copy this folder to start a new project
 │   ├── 01-ubuntu-server-install/
 │   ├── ...
-│   └── 07-docker-and-jellyfin-media-stack/
+│   └── 08-external-media-drive/
 └── scripts/             # Scripts reused across projects
 ```

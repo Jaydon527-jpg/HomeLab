@@ -5,7 +5,7 @@
 | Make and model | HP Laptop 14-cf0xxx |
 | CPU | Intel Core i5-8250U (4 cores / 8 threads, 1.6 GHz base) |
 | RAM | 8 GB |
-| Storage | 1 TB HDD |
+| Storage | 1 TB HDD (system), plus a 501 GB USB drive (ext4, label `media`) mounted at `/srv/media` |
 | Network | Wi-Fi, built-in card, on the router's guest network |
 | Firmware | UEFI, Secure Boot on |
 | Host OS | Ubuntu Server 26.04.1 (replacing Windows 11 Home) |
@@ -27,7 +27,7 @@
 ## Notes
 
 - **Lid closed:** the server is set to ignore the lid, so it keeps running when closed ([project 06](../projects/06-keep-running-with-lid-closed/)). It stays plugged in with room for air.
-- **Storage:** media lives in `/srv/media` and app settings in `/srv/docker` on the 1 TB drive.
+- **Storage:** media lives on the USB drive, mounted at `/srv/media` at every boot by UUID with `nofail` ([project 08](../projects/08-external-media-drive/)). App settings stay in `/srv/docker` on the main disk. The system disk is labelled `DO-NOT-FORMAT` so it can't be mistaken for the media drive.
 - **Install:** Ubuntu Server replaced Windows 11 Home, using the entire disk ([project 01](../projects/01-ubuntu-server-install/)).
 
 Leave out serial numbers and product keys.

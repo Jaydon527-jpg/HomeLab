@@ -4,6 +4,7 @@ Short, dated notes on what I learned. Newest first.
 
 | Date | What I worked on | What I learned |
 | --- | --- | --- |
+| 2026-12-20 | [External media drive](../projects/08-external-media-drive/) | Check a drive's name, size and format before formatting, and mount by UUID because names can change |
 | 2026-12-13 | [Docker and Jellyfin media stack](../projects/07-docker-and-jellyfin-media-stack/) | Apps in a stack only work when every connection is set up, so follow a request from app to app to find the missing link |
 | 2026-12-13 | [Lid closed](../projects/06-keep-running-with-lid-closed/) | logind settings in a drop-in file keep the server awake with the lid closed, after a reboot |
 | 2026-12-13 | [Password logins off](../projects/05-turn-off-password-logins/) | A service keeps the settings it started with until it's restarted |
