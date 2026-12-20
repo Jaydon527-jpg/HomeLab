@@ -23,6 +23,7 @@
 | Radarr and Sonarr | Manage movies and shows | [07](../projects/07-docker-and-jellyfin-media-stack/) |
 | Prowlarr | Manages search sources for Radarr and Sonarr | [07](../projects/07-docker-and-jellyfin-media-stack/) |
 | qBittorrent | Download client | [07](../projects/07-docker-and-jellyfin-media-stack/) |
+| Pi-hole | DNS server and ad blocker | [09](../projects/09-pi-hole-dns/) |
 
 ## Notes
 

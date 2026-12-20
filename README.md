@@ -52,6 +52,7 @@ Each project has its own folder in [projects/](projects/). New projects start fr
 | 06 | [Keeping the server running with the lid closed](projects/06-keep-running-with-lid-closed/) | systemd-logind, drop-in config files, remote reboot | Done |
 | 07 | [Docker and a Jellyfin media stack](projects/07-docker-and-jellyfin-media-stack/) | Docker, Docker Compose, container networking, connecting multi-app services | Done |
 | 08 | [Adding an external drive for media](projects/08-external-media-drive/) | Disks and partitions, formatting, rsync, mounting at boot with fstab | Done |
+| 09 | [Pi-hole DNS server](projects/09-pi-hole-dns/) | DNS, freeing a port, Docker, tracing where lookups go | In progress |
 
 ## Skills demonstrated
 
@@ -84,6 +85,6 @@ HomeLab/
 │   ├── _template/       # Copy this folder to start a new project
 │   ├── 01-ubuntu-server-install/
 │   ├── ...
-│   └── 08-external-media-drive/
+│   └── 09-pi-hole-dns/
 └── scripts/             # Scripts reused across projects
 ```

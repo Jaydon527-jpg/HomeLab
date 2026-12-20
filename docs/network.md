@@ -26,8 +26,12 @@ All reachable only from the guest Wi-Fi, at `http://192.168.X.50:<port>` (placeh
 | Sonarr | 8989 |
 | Prowlarr | 9696 |
 | qBittorrent | 8080 |
+| Pi-hole DNS | 53 (UDP and TCP) |
+| Pi-hole dashboard | 8081 |
 
 Inside Docker the apps reach each other by container name (for example `radarr:7878`), not by address.
+
+My main laptop uses Pi-hole on the server as its DNS server on the guest Wi-Fi ([project 09](../projects/09-pi-hole-dns/)). Other devices still use their normal DNS.
 
 Not set up yet: Tailscale for remote access, a firewall (ufw), and checking every app has a login.
 
